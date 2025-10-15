@@ -36,6 +36,22 @@ def removeSubscriber():
   URI = data.get('URI')
   subscribers.pop(name)
 
+@app.route('/publish', methods=['POST'])
+def publish():
+    data = request.json
+    subject = data.get('subject')
+
+    if not subject:
+        return jsonify({'error': 'Subject is required'}), 400
+
+    print(f"\nPublishing new subject: {subject}")
+    if not subscribers:
+        print("No subscribers to notify.")
+    else:
+        for name, uri in subscribers.items():
+            print(f"Notifying {name} at {uri}: '{subject}'")
+
+    return jsonify({'message': 'Publish complete', 'subject': subject})
 if __name__ == '__main__':
   app.run(host='0.0.0.0', port=5000, debug=True)
 
